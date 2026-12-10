@@ -139,3 +139,11 @@ document.addEventListener('keydown', event => {
 });
 setInterval(() => { finishTimer('normal'); finishTimer('workout'); render(); }, 40);
 render();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => {
+      console.warn('Offline support could not be enabled.', error);
+    });
+  });
+}
