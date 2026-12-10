@@ -105,4 +105,12 @@ footer{font-size:11px;gap:16px}
 .duration-fields label{min-width:0}
 .duration-fields input{width:100%;max-width:76px}
 }
-@media(max-width:380px){.mode-switch svg{display:none}}
+
+.pace-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 20px;font-size:14px}
+#workout-switch{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;border:0;background:transparent;color:inherit}
+.switch-track{display:block;width:40px;height:24px;padding:3px;border-radius:20px;background:#697064}
+.switch-track>span{display:block;width:18px;height:18px;border-radius:50%;background:#fff}
+#workout-switch[aria-checked="true"] .switch-track{background:var(--orange)}
+#workout-switch[aria-checked="true"] .switch-track>span{transform:translateX(16px)}
+#workout-switch:hover{color:var(--orange)}
+#pace-note{font-size:12px;color:var(--muted)}

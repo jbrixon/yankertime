@@ -55,6 +55,40 @@ test('workout should count down 1.9 seconds per real second', () => {
   assert.equal(clock.complete, false);
 });
 
+test('workout stopwatch should count 19 seconds in 10 real seconds', () => {
+  let time = 0;
+  const clock = new SlowClock({ now: () => time, rate: 1.9 });
+
+  clock.start();
+  time = 10000;
+
+  assert.equal(clock.value, 19);
+  assert.equal(clock.complete, false);
+});
+
+test('workout stopwatch should preserve elapsed time while paused and keep its pace after reset', () => {
+  let time = 0;
+  const clock = new SlowClock({ now: () => time, rate: 1.9 });
+  clock.start();
+  time = 10000;
+
+  clock.pause();
+  time = 20000;
+
+  assert.equal(clock.value, 19);
+
+  clock.start();
+  time = 30000;
+
+  assert.equal(clock.value, 38);
+
+  clock.reset();
+  clock.start();
+  time = 40000;
+
+  assert.equal(clock.value, 19);
+});
+
 test('a claimed 19 minute workout should finish in 10 real minutes and stay at zero', () => {
   let time = 0;
   const clock = new SlowClock({ now: () => time, duration: 19 * 60, rate: 1.9 });
