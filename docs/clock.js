@@ -2,16 +2,17 @@ export const SLOW_SECOND = 1900;
 
 // The clock port returns real milliseconds; the browser supplies performance.now.
 export class SlowClock {
-  constructor({ now, duration = null }) {
+  constructor({ now, duration = null, rate = 1000 / SLOW_SECOND }) {
     this.now = now;
     this.duration = duration;
+    this.rate = rate;
     this.elapsed = 0;
     this.startedAt = null;
   }
   get running() { return this.startedAt !== null; }
   get elapsedMs() { return this.elapsed + (this.running ? this.now() - this.startedAt : 0); }
   get value() {
-    const seconds = this.elapsedMs / SLOW_SECOND;
+    const seconds = this.elapsedMs * this.rate / 1000;
     return this.duration === null ? seconds : Math.max(0, this.duration - seconds);
   }
   get complete() { return this.duration !== null && this.value <= 0; }

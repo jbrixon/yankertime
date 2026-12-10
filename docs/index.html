@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f5f1">
-<meta name="description" content="Take your time. A stopwatch and timer where every second lasts 1.9 real seconds.">
+<meta name="description" content="Take your time. A slow stopwatch and timer, plus a workout countdown that runs 1.9× faster.">
 <title>yankertime — take your time.</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,15 +12,15 @@
 <header><a href="./" class="brand" aria-label="yankertime home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5v9a8 8 0 0 0 16 0V5M16 22v6M12 28h8"/></svg>yankertime<span class="brand-dot">.</span></a><span class="pace-badge"><span></span> A different kind of second</span></header>
 <main>
 <div class="intro"><h1>Take your time<span>.</span></h1><p>The world can wait. Your seconds last a little longer here.</p></div>
-<section class="instrument" aria-label="Slow clock">
-<div class="instrument-top"><div class="mode-switch" role="group" aria-label="Clock mode"><button id="stopwatch-tab" class="selected" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M12 10v4l2 2M9 3h6M12 3v4M18 7l2-2"/></svg>Stopwatch</button><button id="timer-tab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3v4l8 10v4M16 3v4L8 17v4"/></svg>Timer</button></div><span class="ratio">1s here <span>=</span> 1.9s out there</span></div>
+<section class="instrument" aria-label="Yankertime clock">
+<div class="instrument-top"><div class="mode-switch" role="group" aria-label="Clock mode"><button id="stopwatch-tab" class="selected" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M12 10v4l2 2M9 3h6M12 3v4M18 7l2-2"/></svg>Stopwatch</button><button id="timer-tab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3v4l8 10v4M16 3v4L8 17v4"/></svg>Timer</button><button id="workout-tab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M3 8v8M6 12h12M18 5v14M21 8v8"/></svg>Workout</button></div><span id="ratio" class="ratio">1s here <span>=</span> 1.9s out there</span></div>
 <div class="clock-face"><div id="status" class="status">A little more time, just for you.</div><div class="digits" aria-label="Time in hours, minutes and seconds"><span id="hours">00</span><b>:</b><span id="minutes">00</span><b>:</b><span id="seconds">00</span></div><div class="units"><span>HOURS</span><span>MINUTES</span><span>SECONDS</span></div><div class="second-track" aria-hidden="true"><span id="second-progress"></span></div></div>
 <form id="duration-form" hidden><div class="duration-fields"><label>Hours<input id="duration-hours" type="number" required min="0" max="99" value="0" inputmode="numeric"></label><span>:</span><label>Minutes<input id="duration-minutes" type="number" required min="0" max="59" value="5" inputmode="numeric"></label><span>:</span><label>Seconds<input id="duration-seconds" type="number" required min="0" max="59" value="0" inputmode="numeric"></label></div><div class="presets" aria-label="Timer presets"><button type="button" data-duration="60">1 min</button><button type="button" data-duration="300" class="active">5 min</button><button type="button" data-duration="600">10 min</button><button type="button" data-duration="1500">25 min</button></div></form>
 <div class="controls"><button id="reset" class="secondary" aria-label="Reset stopwatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg>Reset</button><button id="toggle" class="primary"><svg id="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg><span id="action-label">Start stopwatch</span></button></div>
 <p id="announcement" class="announcement" role="status" aria-live="polite"></p>
 <div class="instrument-bottom"><span id="real-time">Real time elapsed <strong>00:00:00</strong></span><span class="keyboard-hint"><kbd>space</kbd> to start / pause</span></div>
 </section>
-<aside class="explanation"><div class="slow-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 22h22M8 17h16M12 12h8M15 7h2"/></svg></div><div><h2>Same minutes. Longer moments.</h2><p>One second here is 1.9 seconds in real life. Still 60 seconds to a minute.<br class="desktop-break"> Still 60 minutes to an hour. Just a little less hurry.</p></div><span class="conversion">1 slow minute <span>→</span> 1m 54s real time</span></aside>
+<aside class="explanation"><div class="slow-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 22h22M8 17h16M12 12h8M15 7h2"/></svg></div><div><h2 id="explanation-title">Same minutes. Longer moments.</h2><p id="explanation-copy">One second here is 1.9 seconds in real life. Still 60 seconds to a minute.<br class="desktop-break"> Still 60 minutes to an hour. Just a little less hurry.</p></div><span id="conversion" class="conversion">1 slow minute <span>→</span> 1m 54s real time</span></aside>
 </main>
 <footer><span>Made for a slower pace.</span><span>Running on yankertime<span class="footer-dot">.</span></span></footer>
 </div>

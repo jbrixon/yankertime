@@ -43,3 +43,52 @@ test('reset should stop the clock and restore the timer duration', () => {
   assert.equal(clock.running, false);
   assert.equal(clock.value, 60);
 });
+
+test('workout should count down 1.9 seconds per real second', () => {
+  let time = 0;
+  const clock = new SlowClock({ now: () => time, duration: 60, rate: 1.9 });
+
+  clock.start();
+  time = 1000;
+
+  assert.equal(clock.value, 58.1);
+  assert.equal(clock.complete, false);
+});
+
+test('a claimed 19 minute workout should finish in 10 real minutes and stay at zero', () => {
+  let time = 0;
+  const clock = new SlowClock({ now: () => time, duration: 19 * 60, rate: 1.9 });
+  clock.start();
+
+  time = 10 * 60 * 1000;
+
+  assert.equal(clock.value, 0);
+  assert.equal(clock.complete, true);
+
+  time += 1000;
+
+  assert.equal(clock.value, 0);
+});
+
+test('workout should preserve its faster pace across pause, resume and reset', () => {
+  let time = 0;
+  const clock = new SlowClock({ now: () => time, duration: 60, rate: 1.9 });
+  clock.start();
+  time = 10000;
+
+  clock.pause();
+  time = 20000;
+
+  assert.equal(clock.value, 41);
+
+  clock.start();
+  time = 30000;
+
+  assert.equal(clock.value, 22);
+
+  clock.reset(120);
+  clock.start();
+  time = 40000;
+
+  assert.equal(clock.value, 101);
+});

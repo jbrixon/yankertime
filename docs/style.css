@@ -21,12 +21,12 @@ h1{font-size:clamp(36px,4.6vw,56px);font-weight:600;letter-spacing:-.04em;margin
 h1>span{color:var(--orange)}
 .intro p{font-size:16px;color:var(--muted);margin:0;line-height:1.6}
 .instrument{background:#fff;border:1px solid #dedfd5;border-radius:20px;overflow:hidden}
-.instrument-top{padding:24px 28px;display:flex;justify-content:space-between;align-items:center}
+.instrument-top{padding:24px 28px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .mode-switch{display:flex;gap:4px;padding:4px;background:#f1f2eb;border-radius:9px}
 .mode-switch button{display:flex;align-items:center;gap:8px;background:transparent;border:0;border-radius:6px;padding:11px 18px;font-size:14px;color:#626957}
 .mode-switch button.selected{background:#fff;color:#252923;box-shadow:0 2px 5px #25292312}
 .mode-switch button:hover{color:var(--orange)}
-.ratio{font-size:13px;color:#67705e}
+.ratio{margin-left:auto;font-size:13px;color:#67705e}
 .ratio>span{margin:0 7px;color:#929987}
 .clock-face{max-width:640px;margin:22px auto 0;text-align:center;padding:0 16px}
 .status{font-size:14px;color:var(--muted);min-height:20px}
@@ -100,3 +100,9 @@ footer{font-size:11px;gap:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}
 }
 
+@media(max-width:750px){.mode-switch{width:100%}.mode-switch button{flex:1;min-width:0;justify-content:center;gap:5px;padding:11px 6px;font-size:13px}
+.duration-fields{gap:8px;padding:0 18px}
+.duration-fields label{min-width:0}
+.duration-fields input{width:100%;max-width:76px}
+}
+@media(max-width:380px){.mode-switch svg{display:none}}
