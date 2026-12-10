@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SlowClock, formatTime } from '../dist/clock.js';
+import { SlowClock, formatTime } from '../docs/clock.js';
 
 test('stopwatch should count one second after 1900 real milliseconds', () => {
   let time = 0;
