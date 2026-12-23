@@ -19,7 +19,7 @@ async function visit(scenario) {
       response.setHeader('Content-Type', path.endsWith('.js') ? 'text/javascript' : path.endsWith('.css') ? 'text/css' : 'text/html');
       response.end(path === '/' ? content.toString().replace('</body>', `<script type="module">
         try {
-        document.body.dataset.result = btoa(JSON.stringify((() => { ${scenario} })()));
+        document.body.dataset.result = btoa(JSON.stringify(await (async () => { ${scenario} })()));
         } catch (error) { document.body.dataset.error = error.message; }
       </script></body>`) : content);
     } catch {
@@ -40,6 +40,60 @@ async function visit(scenario) {
     await rm(profile, { recursive: true, force: true, maxRetries: 3 });
   }
 }
+
+for (const workout of [false, true]) {
+  test(`${workout ? 'workout' : 'normal'} timer should show the countdown only after starting and hide it again on reset`, async () => {
+    const result = await visit(`
+      document.getElementById('timer-tab').click();
+      if (${workout}) document.getElementById('workout-switch').click();
+      const readout = () => ({
+        digits: document.querySelector('.digits').checkVisibility(),
+        units: document.querySelector('.units').checkVisibility(),
+        progress: document.querySelector('.second-track').checkVisibility(),
+        editing: document.getElementById('duration-form').checkVisibility(),
+      });
+      const beforeStart = readout();
+      document.querySelector('[data-duration="600"]').click();
+      const afterPreset = readout();
+      document.getElementById('duration-minutes').value = '12';
+      document.getElementById('duration-minutes').dispatchEvent(new Event('input'));
+      const afterEditing = readout();
+      document.getElementById('toggle').click();
+      const running = readout();
+      await new Promise(resolve => setTimeout(resolve, 50));
+      document.getElementById('toggle').click();
+      const paused = readout();
+      document.getElementById('toggle').click();
+      const resumed = readout();
+      document.getElementById('stopwatch-tab').click();
+      document.getElementById('timer-tab').click();
+      const afterReturning = readout();
+      document.getElementById('reset').click();
+      return { beforeStart, afterPreset, afterEditing, running, paused, resumed, afterReturning, reset: readout() };
+    `);
+
+    const editing = { digits: false, units: false, progress: false, editing: true };
+    const started = { digits: true, units: true, progress: true, editing: false };
+    assert.deepEqual(result, {
+      beforeStart: editing, afterPreset: editing, afterEditing: editing,
+      running: started, paused: started, resumed: started, afterReturning: started, reset: editing,
+    });
+  });
+}
+
+test('stopwatch should show its readout before starting and after reset', async () => {
+  const result = await visit(`
+    const beforeStart = document.querySelector('.digits').checkVisibility();
+    document.getElementById('timer-tab').click();
+    document.getElementById('stopwatch-tab').click();
+    const afterReturning = document.querySelector('.digits').checkVisibility();
+    document.getElementById('toggle').click();
+    document.getElementById('reset').click();
+    return { beforeStart, afterReturning, afterReset: document.querySelector('.digits').checkVisibility() };
+  `);
+
+  assert.deepEqual(result, { beforeStart: true, afterReturning: true, afterReset: true });
+});
 
 test('right over preset should select 150 minutes and support starting and resetting the timer', async () => {
   const result = await visit(`

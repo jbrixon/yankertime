@@ -35,6 +35,7 @@ function render() {
   $('real-time').innerHTML = `Real time elapsed <strong>${formatTime(clock.elapsedMs / 1000)}</strong>`;
   $('second-progress').style.width = `${(clock.elapsedMs * clock.rate / 1000 % 1) * 100}%`;
   const editing = countdown && clock.elapsedMs === 0 && !clock.running;
+  $('clock-display').hidden = editing;
   $('duration-form').hidden = !editing;
   $('right-over-preset').hidden = pace === 'workout';
   $('reset').setAttribute('aria-label', `Reset ${mode}`);
