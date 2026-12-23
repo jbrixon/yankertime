@@ -61,7 +61,7 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
 .duration-fields label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .duration-fields input{width:76px;padding:9px;border:1px solid #dce1d2;border-radius:6px;color:#252923;background:#fbfcf8;font-variant-numeric:tabular-nums;caret-color:var(--orange)}
 .duration-fields>span{margin-top:20px;color:#8b927e}
-.presets{display:flex;justify-content:center;gap:8px}
+.presets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 18px}
 .presets button{border:1px solid #e4e7dc;background:white;color:#616c52;border-radius:5px;padding:7px 12px;font-size:12px}
 .presets button:hover,.presets button.active{background:#f2e5df;border-color:#e9c2b5;color:#a23a20}
 button:disabled,input:disabled{opacity:.5;cursor:default}

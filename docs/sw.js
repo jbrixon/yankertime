@@ -1,6 +1,6 @@
 // Bump this version whenever a cached file changes.
 const CACHE_PREFIX = 'yankertime-';
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 const APP_URL = new URL('./index.html', self.registration.scope).href;
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './clock.js',

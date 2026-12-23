@@ -93,15 +93,18 @@ test('worker should leave unrelated requests and writes to the browser', () => {
   assert.equal(write, undefined);
 });
 
-test('activation should remove obsolete app caches and preserve other apps', async () => {
+test('activation should preserve current offline assets and other apps while removing obsolete caches', async () => {
   const worker = createWorker();
   await worker.install();
+  const [currentCache] = worker.stores.keys();
   worker.stores.set('yankertime-old', new Map());
   worker.stores.set('another-app-v1', new Map());
 
   await worker.activate();
+  const script = await worker.fetch({ url: scope + 'app.js', method: 'GET' });
 
-  assert.deepEqual([...worker.stores.keys()], ['yankertime-v1', 'another-app-v1']);
+  assert.deepEqual([...worker.stores.keys()], [currentCache, 'another-app-v1']);
+  assert.equal(await script.text(), await readFile(new URL('app.js', site), 'utf8'));
 });
 
 test('manifest should launch a standalone app within its deployed subpath with valid phone icons', async () => {
